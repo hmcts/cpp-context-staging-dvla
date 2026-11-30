@@ -1,6 +1,7 @@
 package uk.gov.moj.cpp.stagingdvla.aggregate;
 
 import static org.hamcrest.CoreMatchers.notNullValue;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static uk.gov.moj.cpp.stagingdvla.aggregate.DefendantAggregateTestSteps.ExpectedEventsAssertion.expectedEventsJson;
@@ -412,14 +413,15 @@ class DefendantAggregateStatDecAppScenariosTest {
                                         "/testdata/drivernotifications/statdec/chd-3361/ac13/case-resulted.json",
                                         expectedEventsJson("/testdata/drivernotifications/statdec/chd-3361/ac13/case-resulted-events.json"))
                                 .withNotifyDriverStep(
-                                        "stat dec granted with plea and conviction date cleared",
+                                        "stat dec granted with plea and conviction cleared",
                                         "/testdata/drivernotifications/statdec/chd-3361/ac13/app-resulted.json",
                                         expectedEventsJson("/testdata/drivernotifications/statdec/chd-3361/ac13/app-resulted-events.json")
                                                 .withPresenceOnlyFields("^notificationType$")
                                                 .withAssertions(jsonPathAssertions()
                                                         .add("previous", notNullValue())
                                                         .add("cases[*].defendantCaseOffences[*].plea", empty())
-                                                        .add("cases[*].defendantCaseOffences[*].convictionDate", empty())))
+                                                        .add("cases[*].defendantCaseOffences[*].convictionDate", empty())
+                                                        .add("cases[*].defendantCaseOffences[*].convictionStatus", contains("Not Convicted"))))
                 )
         );
     }
